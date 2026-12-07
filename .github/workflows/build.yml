@@ -188,7 +188,7 @@ jobs:
       - uses: ./.github/actions/test # zizmor: ignore[self-repository] actionlint 1.7.12 rejects $/
         with:
           artifacts: build-*
-          tests: wasm_library.sh wasm.sh arm64.sh windows_pe.ts
+          tests: wasm_library.sh wasm.sh arm64.sh baseline_cpu.sh windows_pe.ts
           node-version: ${{ env.NODE_VERSION }}
           apt-packages: qemu-user
           tools: wasmtime

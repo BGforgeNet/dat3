@@ -3,3 +3,9 @@ rustflags = ["-C", "target-feature=+crt-static"]
 
 [target.'cfg(all(target_os = "windows", target_env = "gnu"))']
 rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+# The C code (mimalloc) targets baseline x86-64, as rustc does. A compiler that
+# defaults higher, such as GCC from Ubuntu's amd64v3 packages, emits AVX2, and
+# then the binary dies with SIGILL on older CPUs.
+CFLAGS_x86_64_unknown_linux_musl = "-march=x86-64 -mtune=generic"

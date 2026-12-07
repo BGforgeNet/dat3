@@ -45,6 +45,8 @@ TESTS=(
     # qemu. The arm64 binary comes from build.sh, which needs zig to produce it.
     "wasm.sh|wasmtime"
     "arm64.sh|qemu-aarch64"
+    # The x86_64 build on a CPU without AVX, which every CI runner has
+    "baseline_cpu.sh|qemu-x86_64"
     # That both Windows builds load on Windows 7, read from their PE headers. It
     # needs both from build.sh, which needs the MinGW toolchains to produce them.
     "windows_pe.ts|ci"
