@@ -17,8 +17,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  RUST_TOOLCHAIN: 1.99.1
-  NODE_VERSION: "24.22.2"
+  RUST_TOOLCHAIN: 1.100.1
+  NODE_VERSION: "24.23.0"
 
 # Jobs fan out so no single runner does everything in sequence: one build job per
 # target, and the test jobs run against those builds' artifacts, so what is tested
@@ -372,7 +372,7 @@ jobs:
         run: cd assets && sha256sum -- * > SHA256SUMS
 
       - name: Release with assets
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: ${{ github.ref }}
           name: ${{ github.ref_name }}
