@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.5
+
+- Fixed: the Linux x86_64 binary, `dat3`, crashed with "Illegal instruction" on processors without AVX2, such as Intel CPUs older than 2013, even on `dat3 --version`. It runs on any x86_64 processor again.
+
 ## v0.11.4
 
 - New: the Windows binaries, `dat3.exe` and `dat3-win32.exe`, run on Windows 7 SP1 and 8. They needed Windows 10 or later.
